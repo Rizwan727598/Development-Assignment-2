@@ -2,47 +2,85 @@ import bcrypt from "bcryptjs";
 import { pool } from "../../../Config/db";
 import jwt from "jsonwebtoken";
 import { config } from "dotenv";
-// Load environment variables from the .env file
+
 config();
 
-const loginUser = async (email: string, password: string) => {
-  console.log({ email });
-  const result = await pool.query(`SELECT * FROM users WHERE email=$1`, [
+const signupUser = async (
+  name: string,
+  email: string,
+  password: string,
+  phone: string,
+  role: string
+) => {
+  const existingUser = await pool.query(
+    "SELECT * FROM users WHERE email = $1",
+    [email]
+  );
+
+  if (existingUser.rows.length > 0) {
+    throw new Error("Email already in use.");
+  }
+
+  const phoneRegex = /^[0-9]{10,15}$/;
+  if (!phoneRegex.test(phone)) {
+    throw new Error("Invalid phone number format.");
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 10);
+
+  const validRoles = ["admin", "customer"];
+  if (!validRoles.includes(role)) {
+    throw new Error("Invalid role. Allowed roles are: 'admin', 'customer'.");
+  }
+
+  const result = await pool.query(
+    `INSERT INTO users (name, email, password, phone, role)
+     VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+    [name, email, hashedPassword, phone, role]
+  );
+
+  return result.rows[0];
+};
+
+const signinUser = async (email: string, password: string) => {
+  const userResult = await pool.query("SELECT * FROM users WHERE email = $1", [
     email,
   ]);
 
-  if (result.rows.length === 0) {
-    return null; // No user found
+  if (userResult.rows.length === 0) {
+    throw new Error("User not found");
   }
 
-  const user = result.rows[0];
+  const user = userResult.rows[0];
 
-  const match = await bcrypt.compare(password, user.password);
-
-  if (!match) {
-    return false; // Incorrect password
+  const isMatch = await bcrypt.compare(password, user.password);
+  if (!isMatch) {
+    throw new Error("Invalid password");
   }
 
-  // Get the JWT_SECRET from environment variables
   const jwtSecret = process.env.JWT_SECRET;
-
   if (!jwtSecret) {
-    throw new Error("JWT_SECRET is not defined in environment variables.");
+    throw new Error("JWT secret is not defined in environment variables.");
   }
 
   const token = jwt.sign(
-    { name: user.name, email: user.email, role: user.role },
-    jwtSecret, // Secret passed from environment variables
-    {
-      expiresIn: "7d",
-    }
+    { id: user.id, name: user.name, email: user.email, role: user.role },
+    jwtSecret,
+    { expiresIn: "30d" }
   );
 
-  console.log({ token });
-
-  return { token, user };
+  return {
+    token,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  };
 };
 
 export const authServices = {
-  loginUser,
+  signupUser,
+  signinUser,
 };
