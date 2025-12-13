@@ -5,11 +5,24 @@ import { authRoutes } from "./Modules/user/auth/auth.routes";
 import logger from "./Config/middleware/logger";
 import { userRoutes } from "./Modules/user/user.routes";
 import { bookingRoutes } from "./Modules/booking/booking.routes";
+import initDb from "./Config/db";
 
 const app = express();
 const port = process.env.PORT || 5000;
 
 app.use(express.json());
+
+initDb();
+
+// 👉 Root route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Welcome to the Vehicle Rental System API 🚗",
+    docs: "/api/v1",
+  });
+});
+
 app.use(logger);
 
 app.use("/v1/auth", authRoutes);

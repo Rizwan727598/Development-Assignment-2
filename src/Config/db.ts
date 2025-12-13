@@ -53,6 +53,4 @@ const initDb = async () => {
   }
 };
 
-initDb();
-
 export default initDb;
