@@ -54,5 +54,4 @@ const initDb = async () => {
         console.error("Database initialization error:", err);
     }
 };
-initDb();
 exports.default = initDb;
