@@ -1,7 +1,8 @@
 import bcrypt from "bcryptjs";
-import { pool } from "../../../Config/db";
+// import { pool } from "../../../Config/db";
 import jwt from "jsonwebtoken";
 import { config } from "dotenv";
+import { pool } from "../../Config/db";
 
 config();
 

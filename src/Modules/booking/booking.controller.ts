@@ -1,7 +1,8 @@
 import { Request, Response } from "express";
 import { bookingServices } from "./booking.service";
-import { validateDateRange } from "../common/validations";
+import { validateDateRange } from "../../utils/validations";
 
+// Create a booking
 const createBooking = async (req: Request, res: Response) => {
   const { customer_id, vehicle_id, rent_start_date, rent_end_date } = req.body;
 
@@ -41,6 +42,7 @@ const createBooking = async (req: Request, res: Response) => {
   }
 };
 
+// Get all bookings
 const getBookings = async (req: Request, res: Response) => {
   const userRole = req.user?.role;
   const userId = req.user?.id;

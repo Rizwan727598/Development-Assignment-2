@@ -1,7 +1,7 @@
 import express from "express";
 import { userControllers } from "./user.controller";
-import auth from "../../Config/middleware/auth";
-import logger from "../../Config/middleware/logger";
+import auth from "../../middleware/auth";
+import logger from "../../middleware/logger";
 
 const router = express.Router();
 router.get("/", logger, auth("admin"), userControllers.getUser);

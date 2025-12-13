@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { userServices } from "./user.service";
-import { validateEmail } from "../common/validations";
+import { validateEmail } from "../../utils/validations";
 
 export const validatePhone = (phone: string): boolean => {
   const regex = /^\+?[1-9]\d{1,14}$/;
@@ -50,7 +50,6 @@ const createUser = async (req: Request, res: Response) => {
   }
 };
 
-// Get all users
 const getUser = async (req: Request, res: Response) => {
   try {
     const result = await userServices.getUser();
@@ -68,7 +67,6 @@ const getUser = async (req: Request, res: Response) => {
   }
 };
 
-// Get a single user by ID
 const getSingleUser = async (req: Request, res: Response) => {
   try {
     const result = await userServices.getSingleUser(req.params.id!);
@@ -93,7 +91,6 @@ const getSingleUser = async (req: Request, res: Response) => {
   }
 };
 
-// Update user details
 const updateUser = async (req: Request, res: Response) => {
   const { name, email, phone, role } = req.body;
   const { id } = req.params;

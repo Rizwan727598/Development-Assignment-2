@@ -1,11 +1,12 @@
 import express, { Request, Response, NextFunction } from "express";
-import auth from "./Config/middleware/auth";
+import auth from "./middleware/auth";
 import { vehicleRoutes } from "./Modules/vehicle/vehicle.routes";
-import { authRoutes } from "./Modules/user/auth/auth.routes";
-import logger from "./Config/middleware/logger";
+// import { authRoutes } from "./Modules/user/auth/auth.routes";
+import logger from "./middleware/logger";
 import { userRoutes } from "./Modules/user/user.routes";
 import { bookingRoutes } from "./Modules/booking/booking.routes";
 import initDb from "./Config/db";
+import { authRoutes } from "./Modules/auth/auth.routes";
 
 const app = express();
 const port = process.env.PORT || 5000;

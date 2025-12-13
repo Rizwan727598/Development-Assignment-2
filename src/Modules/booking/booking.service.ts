@@ -51,6 +51,7 @@ const createBooking = async (payload: {
   return result.rows[0];
 };
 
+// Get bookings based on user role and user ID
 const getBookings = async (userRole: string, userId: number) => {
   if (userRole === "admin") {
     const result = await pool.query("SELECT * FROM bookings");
@@ -96,11 +97,7 @@ const cancelBooking = async (bookingId: number, userId: number) => {
 
     await client.query("COMMIT");
 
-    return {
-      success: true,
-      message: "Booking cancelled successfully",
-      data: canceledBooking.rows[0],
-    };
+    return canceledBooking.rows[0];
   } catch (err) {
     await client.query("ROLLBACK");
     throw err;
@@ -108,6 +105,7 @@ const cancelBooking = async (bookingId: number, userId: number) => {
     client.release();
   }
 };
+
 const returnBooking = async (bookingId: number) => {
   const client = await pool.connect();
 
@@ -149,15 +147,24 @@ const returnBooking = async (bookingId: number) => {
   }
 };
 
+// Auto return expired bookings
+const autoReturnBookings = async () => {
+  const currentDate = new Date().toISOString();
+
+  const result = await pool.query(
+    `SELECT * FROM bookings WHERE rent_end_date <= $1 AND status = 'active'`,
+    [currentDate]
+  );
+
+  for (const booking of result.rows) {
+    await returnBooking(booking.id);
+  }
+};
+
 export const bookingServices = {
-  createBooking: async (payload: {
-    customer_id: number;
-    vehicle_id: number;
-    rent_start_date: string;
-    rent_end_date: string;
-  }) => {},
-  getBookings: async (userRole: string, userId: number) => {},
-  cancelBooking: async (bookingId: number, userId: number) => {},
-  returnBooking: async (bookingId: number) => {},
-  autoReturnBookings: async () => {},
+  createBooking,
+  getBookings,
+  cancelBooking,
+  returnBooking,
+  autoReturnBookings,
 };
