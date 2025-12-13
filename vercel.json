@@ -2,15 +2,14 @@
   "version": 2,
   "builds": [
     {
-      "src": "dist/Server.js",
-      "use": "@vercel/node",
-      "config": { "includeFiles": ["dist/**"] }
+      "src": "dist/server.js",
+      "use": "@vercel/node"
     }
   ],
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "dist/index.ts"
+      "dest": "dist/server.js"
     }
   ]
 }

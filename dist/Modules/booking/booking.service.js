@@ -84,9 +84,7 @@ const returnBooking = async (bookingId) => {
         if (booking.status === "returned") {
             throw new Error("Booking is already returned.");
         }
-        // Update booking status
         const updatedBooking = await client.query(`UPDATE bookings SET status = 'returned' WHERE id = $1 RETURNING *`, [bookingId]);
-        // Update vehicle availability
         await client.query(`UPDATE vehicles SET availability_status = 'available' WHERE id = $1`, [booking.vehicle_id]);
         await client.query("COMMIT");
         return updatedBooking.rows[0];
@@ -99,13 +97,6 @@ const returnBooking = async (bookingId) => {
         client.release();
     }
 };
-// export const bookingServices = {
-//   createBooking,
-//   getBookings,
-//   cancelBooking,
-//   returnBooking,
-// };
-// // In booking.service.ts
 exports.bookingServices = {
     createBooking: async (payload) => { },
     getBookings: async (userRole, userId) => { },
