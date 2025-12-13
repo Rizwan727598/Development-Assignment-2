@@ -1,5 +1,5 @@
 import express, { Request, Response, NextFunction } from "express";
-import { auth } from "./Config/middleware/auth"; // auth middleware
+import auth from "./Config/middleware/auth";
 import { vehicleRoutes } from "./Modules/vehicle/vehicle.routes";
 import { authRoutes } from "./Modules/user/auth/auth.routes";
 import logger from "./Config/middleware/logger";

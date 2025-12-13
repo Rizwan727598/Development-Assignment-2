@@ -128,13 +128,11 @@ const returnBooking = async (bookingId: number) => {
       throw new Error("Booking is already returned.");
     }
 
-    // Update booking status
     const updatedBooking = await client.query(
       `UPDATE bookings SET status = 'returned' WHERE id = $1 RETURNING *`,
       [bookingId]
     );
 
-    // Update vehicle availability
     await client.query(
       `UPDATE vehicles SET availability_status = 'available' WHERE id = $1`,
       [booking.vehicle_id]
@@ -152,8 +150,14 @@ const returnBooking = async (bookingId: number) => {
 };
 
 export const bookingServices = {
-  createBooking,
-  getBookings,
-  cancelBooking,
-  returnBooking,
+  createBooking: async (payload: {
+    customer_id: number;
+    vehicle_id: number;
+    rent_start_date: string;
+    rent_end_date: string;
+  }) => {},
+  getBookings: async (userRole: string, userId: number) => {},
+  cancelBooking: async (bookingId: number, userId: number) => {},
+  returnBooking: async (bookingId: number) => {},
+  autoReturnBookings: async () => {},
 };

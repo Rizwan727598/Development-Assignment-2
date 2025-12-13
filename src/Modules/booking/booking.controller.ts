@@ -67,7 +67,7 @@ const cancelBooking = async (req: Request, res: Response) => {
 
   try {
     const booking = await bookingServices.cancelBooking(
-      parseInt(bookingId),
+      parseInt(bookingId as string),
       userId
     );
 
@@ -96,7 +96,9 @@ const returnBooking = async (req: Request, res: Response) => {
   }
 
   try {
-    const booking = await bookingServices.returnBooking(parseInt(bookingId));
+    const booking = await bookingServices.returnBooking(
+      parseInt(bookingId as string)
+    );
 
     return res.status(200).json({
       success: true,

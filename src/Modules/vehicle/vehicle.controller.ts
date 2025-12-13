@@ -1,7 +1,6 @@
 import { Request, Response } from "express";
 import { vehicleServices } from "./vehicle.service";
 
-// Create a vehicle
 const createVehicle = async (req: Request, res: Response) => {
   const { vehicle_name, type, registration_number, daily_rent_price } =
     req.body;
@@ -43,12 +42,13 @@ const getVehicles = async (req: Request, res: Response) => {
   }
 };
 
-// Get a single vehicle by ID
 const getSingleVehicle = async (req: Request, res: Response) => {
   const { vehicleId } = req.params;
 
   try {
-    const vehicle = await vehicleServices.getSingleVehicle(parseInt(vehicleId));
+    const vehicle = await vehicleServices.getSingleVehicle(
+      parseInt(vehicleId as string)
+    );
     if (!vehicle) {
       return res.status(404).json({
         success: false,
@@ -68,7 +68,6 @@ const getSingleVehicle = async (req: Request, res: Response) => {
   }
 };
 
-// Update vehicle details
 const updateVehicle = async (req: Request, res: Response) => {
   const { vehicleId } = req.params;
   const { vehicle_name, type, daily_rent_price, availability_status } =
@@ -76,7 +75,7 @@ const updateVehicle = async (req: Request, res: Response) => {
 
   try {
     const updatedVehicle = await vehicleServices.updateVehicle(
-      parseInt(vehicleId),
+      parseInt(vehicleId as string),
       {
         vehicle_name,
         type,
@@ -101,7 +100,9 @@ const deleteVehicle = async (req: Request, res: Response) => {
   const { vehicleId } = req.params;
 
   try {
-    const result = await vehicleServices.deleteVehicle(parseInt(vehicleId));
+    const result = await vehicleServices.deleteVehicle(
+      parseInt(vehicleId as string)
+    );
 
     res.status(200).json({
       success: true,

@@ -113,7 +113,13 @@ const updateUser = async (req: Request, res: Response) => {
   }
 
   try {
-    const result = await userServices.updateUser(name, email, phone, role, id);
+    const result = await userServices.updateUser(
+      name,
+      email,
+      phone,
+      role,
+      id as string
+    );
 
     if (!result) {
       return res.status(404).json({
@@ -139,7 +145,7 @@ const deleteUser = async (req: Request, res: Response) => {
   const { id } = req.params;
 
   try {
-    const result = await userServices.deleteUser(id);
+    const result = await userServices.deleteUser(id as string);
 
     res.status(200).json({
       success: true,
